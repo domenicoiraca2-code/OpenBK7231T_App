@@ -588,6 +588,21 @@ static driver_t g_drivers[] = {
 	false,                                   // loaded
 	},
 #endif
+
+#if ENABLE_DRIVER_UDPBUFFER
+{
+    "UDPBuffer",
+    UDPBuffer_Init,
+    UDPBuffer_OnEverySecond,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    false,
+},
+#endif
+
 #if ENABLE_DRIVER_BL0942
 	//drvdetail:{"name":"BL0942",
 	//drvdetail:"title":"TODO",
