@@ -16,8 +16,8 @@ jobs:
 
       - name: Build BK7238
         run: |
-          make APP_NAME=OpenBK7238 PLATFORM=BK7238 -j$(nproc)
-          find . -name "*.rbl" -o -name "*BK7238*.bin"
+          make APP_NAME=OpenBK7238 CFG_SOC_NAME=7 -j$(nproc)
+          find . -name "*.rbl"
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
@@ -25,4 +25,3 @@ jobs:
           name: Firmware-OpenBK7238
           path: |
             **/*.rbl
-            **/*OpenBK7238*.bin
