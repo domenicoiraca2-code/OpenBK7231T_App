@@ -8,31 +8,23 @@ on:
 
 jobs:
   build_bk7238:
-    name: Build OpenBK7238 Custom
     runs-on: ubuntu-22.04
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Install dependencies
+      - name: Build BK7238
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential python3 python3-pip zip unzip wget
+          sudo apt-get update && sudo apt-get install -y build-essential python3 zip unzip wget
+          chmod +x build.sh
+          ./build.sh BK7238 default || make PLATFORM=BK7238 -j$(nproc)
+          find . -name "*.rbl" -o -name "*BK7238*.bin"
 
-      - name: Build OpenBK7238
-        run: |
-          chmod +x build.sh || true
-          make APP_NAME=OpenBK7238 PLATFORM=BK7238 -j$(nproc) || ./build.sh OpenBK7238
-
-      - name: Upload Firmware BK7238
+      - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: Firmware-OpenBK7238
           path: |
-            output/*.rbl
-            output/*.bin
-            *BK7238*.rbl
-          if-no-files-found: warn
+            **/*.rbl
+            **/*OpenBK7238*.bin
