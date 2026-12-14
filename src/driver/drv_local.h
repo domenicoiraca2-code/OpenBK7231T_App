@@ -374,3 +374,6 @@ void IR_Proxy_Init();
 void IR_Proxy_Deinit();
 void IR_Proxy_RunFrame();
 void IR_Proxy_HA_Discovery(const char* topic);
+
+void UDPBuffer_Init(void);
+void UDPBuffer_OnEverySecond(void);
