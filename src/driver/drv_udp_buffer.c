@@ -10,10 +10,10 @@
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 
-#define RING_SIZE 1440          // 1440 campioni * 5s = 7200s (2 ore offline) -> 2880 byte
-#define SAMPLE_INTERVAL_SEC 5
+#define RING_SIZE 3600       // 2 byte campione  (era 1440 campioni * 5s = 7200s (2 ore offline) -> 2880 byte)
+#define SAMPLE_INTERVAL_SEC 1
 #define SCALE_FACTOR 10.0f      // Decimi di Volt
-#define MAX_BURST_PER_SEC 25    // Max pacchetti di recupero inviati al secondo
+#define MAX_BURST_PER_SEC 50 // era 25    // Max pacchetti di recupero inviati al secondo
 
 typedef struct __attribute__((packed)) {
     uint32_t seq_id;            // Numero progressivo del campione
