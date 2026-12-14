@@ -184,6 +184,7 @@ OBKM_SRC  += $(OBK_SRCS)driver/drv_tuyaMCU.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_tuyaMCUSensor.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_uart.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_uart_tcp.c
+OBKM_SRC  += $(OBK_SRCS)driver/drv_udp_buffer.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_ucs1912.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_vkl060.c
 OBKM_SRC  += $(OBK_SRCS)driver/drv_wemo.c
